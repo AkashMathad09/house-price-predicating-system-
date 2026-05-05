@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "Listing": {
+      "title": "Property Listing",
+      "description": "Details of a house or land property",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "carpetArea": { "type": "number" },
+        "bedrooms": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "builtYear": { "type": "number" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "amenities": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "surroundings": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "transport": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "ownerId": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "aiReport": { "type": "string" },
+        "predictionData": {
+          "type": "object",
+          "properties": {
+            "predictedPrice": { "type": "number" },
+            "confidence": { "type": "number" },
+            "factors": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "images": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title", "price", "carpetArea", "ownerId"]
+    },
+    "SavedSearch": {
+      "title": "Saved Search",
+      "description": "User's saved search filters for notifications",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "filters": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "filters"]
+    },
+    "MarketTrend": {
+      "title": "Market Trend",
+      "description": "Trending prices in a locality",
+      "type": "object",
+      "properties": {
+        "locality": { "type": "string" },
+        "averagePricePerSqFt": { "type": "number" },
+        "trend": { "type": "string", "enum": ["up", "down", "stable"] },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/listings/{listingId}": {
+      "schema": "Listing",
+      "description": "Public house listings"
+    },
+    "/users/{userId}/savedSearches/{searchId}": {
+      "schema": "SavedSearch",
+      "description": "User-specific saved searches for notifications"
+    },
+    "/users/{userId}/favorites/{listingId}": {
+      "schema": "Listing",
+      "description": "User's favorite listings (reference/copy)"
+    },
+    "/marketTrends/{trendId}": {
+      "schema": "MarketTrend",
+      "description": "Local market price trends"
+    }
+  }
+}
